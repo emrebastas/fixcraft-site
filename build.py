@@ -320,7 +320,7 @@ def home(lang):
 <p class="intro" data-hinge data-start="{c['hinge_start']}" data-done="{c['hinge_done']}" aria-live="polite">{lines(c['hinge_start'])}</p>
 <p class="after">{lines(c['hinge_after'])}</p></div>
 <div class="bench">
-<div class="cabinet"><img src="/img/cabinet.webp" alt="" width="480" height="480" loading="lazy"><img class="door" src="/img/cabinet-door.webp" alt="" loading="lazy"></div>
+<div class="cabinet"><img src="{asset('cabinet.webp')}" alt="" width="960" height="960" loading="lazy"><img class="door" src="{asset('cabinet-door.webp')}" alt="" loading="lazy"></div>
 <div class="lens" role="slider" tabindex="0" aria-label="{c['hinge_grip']}" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-valuetext="{c['hinge_open']}" data-begin="{c['hinge_open']}" data-end="{c['hinge_shut']}"><img src="{asset('screw.webp')}" alt="" draggable="false"><img class="disc turn" src="{asset('screw-disc.webp')}" alt="" draggable="false">
 <svg class="hint" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="trail2" gradientUnits="userSpaceOnUse" x1="53.2" y1="19.2" x2="80.7" y2="45.7"><stop offset="0" stop-color="#cf5217" stop-opacity="0"/><stop offset=".7" stop-color="#cf5217"/></linearGradient></defs>
 <g class="sweep"><path class="trail" pathLength="1" d="M 53.2 19.2 A 31 31 0 0 1 80.7 45.7" stroke="url(#trail2)"/><path class="tip" d="M 76.6 45.6 L 81 50 L 85.4 45.6" stroke="#cf5217"/></g></svg></div>

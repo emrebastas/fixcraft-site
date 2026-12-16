@@ -140,12 +140,14 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800; }
 
 /* Rooms: two by two, the last one full width; each card carries on the wall in its photo */
 .cards { list-style: none; padding: 0; margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.cards > li { position: relative; min-height: 372px; border-radius: 22px; overflow: hidden; background: var(--wall); }
+.cards > li { position: relative; min-height: 372px; display: flex; align-items: center; border-radius: 22px; overflow: hidden; background: var(--wall); }
 .cards > li:last-child { grid-column: 1 / -1; }
 .cards img { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
 .cards > li > div { position: relative; padding: 28px 0 28px 28px; width: 52%; }
 .cards h3 { font-size: 24px; letter-spacing: -0.025em; line-height: 1.15; }
 .cards ul { list-style: none; padding: 0; margin-top: 16px; font-size: 16px; line-height: 1.32; }
+/* The shelf in the fourth photo starts further left */
+.cards > li:nth-child(4) ul { max-width: 246px; }
 .cards ul li { position: relative; padding-left: 17px; }
 .cards ul li::before { content: ""; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--ink); }
 .cards ul li + li { margin-top: 11px; }
