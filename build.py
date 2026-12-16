@@ -26,44 +26,74 @@ HOME = {
         h1='Learn repairs by doing them',
         start='Turn the orange lever and shut off the water. Every lesson works this way.',
         done='The water is off. That was your first repair move.',
-        soon='Coming soon to the App Store for iPhone',
+        soon='Coming soon on the App Store',
         grip='Shutoff valve lever', open='Open, water running', shut='Closed, water off',
         rooms='Twenty repairs in five rooms',
         intro='Find the part, pick the tool and turn it with your finger. If you pick the wrong one, you see what would go wrong. Every room ends with an exam.',
-        free=' (free)',
         free_h='Five lessons are free',
         free_p='The first lesson in every room is yours to keep, with no account and no ads. You can also try the opening steps of every Pro lesson.',
         pro_h='Pro is a single payment',
         pro_p='It opens all 20 lessons, the 5 exams and the full emergency library. There is no subscription, and future packs are included.',
         packs=[
-            ('plumbing', 'Plumbing', ['Shut off the sink valve', 'Unclog a sink trap', 'Stop a dripping faucet', 'Fix a running toilet']),
-            ('electrical-us', 'Electrical safety', ['Check a tripped breaker', 'Spot a dangerous outlet', 'Change a bulb safely', 'Keep a power strip within its load']),
-            ('furniture', 'Furniture', ['Align a sagging cabinet door', 'Fix a drawer and a loose handle', 'Rescue a stripped screw hole', 'Quiet a squeaky door']),
-            ('walls', 'Walls and tools', ['Match the bit to the screw', 'Drill clear of wires', 'Plug the holes, hang the shelf', 'Reseal the bathtub']),
-            ('bicycle', 'Bicycle', ['Patch a flat tire', 'Adjust the brakes', 'Index the gears', 'Put a dropped chain back']),
-        ]),
+            ('plumbing', '#e6e4e1', 'Plumbing', ['Stop the water in 10 seconds', 'Clear a clogged sink without chemicals', 'Silence a dripping faucet', 'Stop a toilet that keeps running']),
+            ('furniture', '#eff1ee', 'Furniture', ['Straighten a crooked door with one screw', 'Free a stuck drawer, firm up its handle', 'Save a stripped screw hole with toothpicks', 'Quiet a squeaky door']),
+            ('electrical-us', '#d6d1c7', 'Electrical safety', ['Breaker tripped? Check in the right order', 'Catch a hot outlet before it burns', 'Get a stuck bulb out safely', 'Never overload a power strip']),
+            ('walls', '#e2dcd8', 'Walls and tools', ['Turn any screw without stripping it', 'Drill without hitting a wire', 'Hang a shelf that stays up', 'Lay a clean bead around the bathtub']),
+            ('bicycle', '#cfcfcb', 'Bicycle', ['Patch a flat and ride on', 'Stop brakes from rubbing', 'Tune gears that click', 'Refit a dropped chain in 20 seconds']),
+        ],
+        free_tag='Free',
+        hinge_h='Straighten the door yourself',
+        hinge_start='The left door sags. Turn the screw a quarter turn clockwise and watch the door.',
+        hinge_done='Level again. All it took was one screw and a quarter turn.',
+        hinge_grip='Hinge adjustment screw', hinge_open='Door sagging', hinge_shut='Door level',
+        hinge_after='In the app you also find the right hinge and pick the right screwdriver.',
+        save_h='Keep the call-out fee',
+        save_p='Which of these would you do yourself? Pick them and watch the jar fill with what a visit would have cost.',
+        save_total='stays in your pocket', rate='',
+        save_note='Rough estimates from the app. Real prices depend on where you live and the job.',
+        save_pro='Fixcraft Pro costs less than a single home repair visit.',
+        picks=[('Dripping faucet', 110, 1), ('Clogged sink', 95, 0), ('Running toilet', 90, 0), ('Bathtub silicone', 95, 0), ('Squeaky door', 75, 0), ('Shelf on the wall', 70, 0), ('Crooked cabinet door', 60, 0), ('Flat bike tire', 35, 0)],
+        lang_h='Learn in your own language',
+        lang_p='Lessons, safety warnings and exams are complete in all eight. Tap one to see it.',
+        lang_on='en',
+    ),
     'tr': dict(
         title='Fixcraft: tamiri dokunarak öğren',
         desc='Ev ve bisiklet tamirini dokunarak öğreten iPhone uygulaması. 20 ders, 5 sınav, her bölümün ilk dersi ücretsiz.',
         h1='Tamiri dokunarak öğren',
         start='Turuncu kolu çevir, suyu kes. Derslerin hepsi böyle.',
         done='Su kesildi. İlk tamir hamleni yaptın.',
-        soon='Yakında iPhone için App Store’da',
+        soon='Yakında App Store’da',
         grip='Ara vananın kolu', open='Açık, su akıyor', shut='Kapalı, su kesik',
         rooms='Beş bölümde yirmi tamir',
         intro='Parçayı bul, aleti seç, parmağınla çevir. Yanlışı seçersen neyin ters gideceğini görürsün. Her bölüm bir sınavla biter.',
-        free=' (ücretsiz)',
         free_h='Beş ders ücretsiz',
         free_p='Her bölümün ilk dersi hep senin: hesap açmak yok, reklam yok. Pro derslerin ilk adımlarını da deneyebilirsin.',
         pro_h='Pro için bir kez ödersin',
         pro_p='20 dersin tamamı, 5 sınav ve bütün acil durum rehberleri açılır. Abonelik yoktur, gelecek paketler de dahildir.',
         packs=[
-            ('plumbing', 'Su tesisatı', ['Lavabonun vanasını kapat', 'Tıkanan sifonu aç', 'Damlatan musluğu onar', 'Sürekli akan klozeti düzelt']),
-            ('electrical-eu', 'Elektrik güvenliği', ['Atan sigortayı kontrol et', 'Tehlikeli prizi tanı', 'Ampulü güvenle değiştir', 'Çoklu prizi aşırı yükleme']),
-            ('furniture', 'Mobilya', ['Sarkan dolap kapağını ayarla', 'Çekmeceyi ve gevşek kulbu düzelt', 'Yalama olan vida deliğini kurtar', 'Gıcırdayan kapıyı sustur']),
-            ('walls', 'Duvar ve aletler', ['Vidaya uyan ucu seç', 'Kabloya denk gelmeden del', 'Dübeli tak, rafı as', 'Küvetin silikonunu yenile']),
-            ('bicycle', 'Bisiklet', ['Patlak lastiği yamala', 'Frenleri ayarla', 'Vitesleri ayarla', 'Atan zinciri tak']),
-        ]),
+            ('plumbing', '#e6e4e1', 'Su tesisatı', ['Suyu 10 saniyede kes', 'Tıkanan lavaboyu kimyasalsız aç', 'Damlayan musluğu sustur', 'Durmadan akan klozeti durdur']),
+            ('furniture', '#eff1ee', 'Mobilya', ['Yamuk kapağı tek vidayla düzelt', 'Takılan çekmeceyi kaydır, kulbu sık', 'Boşa dönen vidayı kürdanla kurtar', 'Gıcırdayan kapıyı sustur']),
+            ('electrical-eu', '#eaecec', 'Elektrik güvenliği', ['Sigorta attı: önce neye bakmalı?', 'Isınan prizi yanmadan fark et', 'Sıkışan ampulü güvenle çıkar', 'Çoklu prize ne takılmaz, öğren']),
+            ('walls', '#e2dcd8', 'Duvar ve aletler', ['Vidayı yalama etmeden sök', 'Kabloya değmeden duvarı del', 'Rafı bir daha düşmeyecek gibi as', 'Küvete usta işi silikon çek']),
+            ('bicycle', '#cfcfcb', 'Bisiklet', ['Patlak lastiği yamala, yola devam et', 'Sürten freni ayarla', 'Şıkırdayan vitesi düzelt', 'Atan zinciri 20 saniyede tak']),
+        ],
+        free_tag='Ücretsiz',
+        hinge_h='Yamuk kapağı kendin düzelt',
+        hinge_start='Soldaki kapak sarkmış. Vidayı saat yönünde çeyrek tur çevir, kapağı izle.',
+        hinge_done='Kapak düzeldi. Tek vida, çeyrek tur yetti.',
+        hinge_grip='Menteşe ayar vidası', hinge_open='Kapak sarkık', hinge_shut='Kapak düz',
+        hinge_after='Uygulamada doğru menteşeyi de sen bulur, doğru tornavidayı da sen seçersin.',
+        save_h='Usta parası cebinde kalsın',
+        save_p='Hangilerini kendin yapardın? Seç, ustaya vereceğin para kavanozda biriksin.',
+        save_total='cebinde kaldı', rate='40',
+        save_note='Uygulamadaki yaklaşık tutarlar. Gerçek fiyat bulunduğun yere ve işe göre değişir.',
+        save_pro='Fixcraft Pro, tek bir usta ziyaretinden daha uygun.',
+        picks=[('Damlayan musluk', 110, 1), ('Tıkanan lavabo', 95, 0), ('Akan klozet', 90, 0), ('Küvet silikonu', 95, 0), ('Gıcırdayan kapı', 75, 0), ('Duvara raf', 70, 0), ('Yamuk dolap kapağı', 60, 0), ('Patlak bisiklet lastiği', 35, 0)],
+        lang_h='Kendi dilinde öğren',
+        lang_p='Dersler, güvenlik uyarıları ve sınavlar sekiz dilde de eksiksiz. Birine dokun, gör.',
+        lang_on='tr',
+    ),
 }
 
 TEXT = {
@@ -190,6 +220,18 @@ TEXT = {
 }
 
 
+LANGS = [  # the app's own welcome screen in each language (src/i18n/locales)
+    ('en', 'English', 'Learn repairs by doing them', 'Turn the orange lever to shut off the water. Every lesson works this way.'),
+    ('tr', 'Türkçe', 'Tamiri dokunarak öğren', 'Turuncu kolu çevir, suyu kes. Derslerin hepsi böyle.'),
+    ('es', 'Español', 'Aprende a reparar haciéndolo', 'Gira la palanca naranja y corta el agua. Así funcionan todas las lecciones.'),
+    ('fr', 'Français', 'Apprenez à réparer en le faisant', 'Tournez le levier orange pour couper l’eau. Toutes les leçons marchent ainsi.'),
+    ('de', 'Deutsch', 'Reparieren lernst du beim Machen', 'Dreh den orangen Hebel und stell das Wasser ab. So läuft jede Lektion.'),
+    ('pt-BR', 'Português', 'Aprenda a consertar fazendo', 'Gire a alavanca laranja e feche a água. Todas as lições são assim.'),
+    ('ja', '日本語', '触って覚える、家の修理', 'オレンジのレバーを回して水を止めよう。どのレッスンもこの操作です。'),
+    ('ko', '한국어', '직접 해 보며 배우는 집수리', '주황색 손잡이를 돌려 물을 잠가 보세요. 모든 레슨이 이런 방식이에요.'),
+]
+
+
 def shell(lang, path, title, desc, main, script=''):
     u = UI[lang]
     en, tr = f'/{path}', f'/tr/{path}'
@@ -237,36 +279,67 @@ def shell(lang, path, title, desc, main, script=''):
 def home(lang):
     c = HOME[lang]
     rooms = ''
-    for img, name, lessons in c['packs']:
-        items = ''.join(f'<li{" class=" + chr(34) + "free" + chr(34) if i == 0 else ""}>{l}{c["free"] if i == 0 else ""}</li>' for i, l in enumerate(lessons))
-        rooms += f'<li><img src="/img/{img}.webp" alt="" width="720" height="936" loading="lazy"><h3>{name}</h3><ul>{items}</ul></li>\n'
+    for img, wall, name, lessons in c['packs']:
+        items = ''.join(f'<li>{l}{" <b>" + c["free_tag"] + "</b>" if i == 0 else ""}</li>' for i, l in enumerate(lessons))
+        rooms += f'<li style="--wall:{wall}"><img src="/img/{img}.webp" alt="" width="720" height="1080" loading="lazy"><div><h3>{name}</h3><ul>{items}</ul></div></li>\n'
+    picks = ''.join(f'<li><label><input type="checkbox" value="{usd}"{" checked" if on else ""}><span>{name}</span></label></li>' for name, usd, on in c['picks'])
+    tongues = ''.join(f'<li><button type="button" lang="{k}" aria-pressed="{"true" if k == c["lang_on"] else "false"}" data-title="{html.escape(a)}" data-text="{html.escape(b)}">{n}</button></li>' for k, n, a, b in LANGS)
+    said = next(l for l in LANGS if l[0] == c['lang_on'])
     main = f'''<section class="hero">
 <div class="stage">
 <img class="wall" src="/img/valve.webp" alt="" width="1152" height="2064" fetchpriority="high" draggable="false">
 <img class="lever-shadow turn" src="/img/lever-shadow.webp" alt="" draggable="false">
 <img class="lever turn" src="/img/lever.webp" alt="" draggable="false">
-<svg class="hint" viewBox="0 0 768 1376" aria-hidden="true"><path d="M 284 922 A 250 250 0 0 1 144 759 M 128 785 L 144 759 L 169 777" stroke="#050506" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+<svg class="hint" viewBox="0 0 768 1376" aria-hidden="true"><defs><linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="315" y1="913" x2="158" y2="726"><stop offset="0" stop-color="#b1441a" stop-opacity="0"/><stop offset=".7" stop-color="#b1441a"/></linearGradient></defs>
+<g class="sweep"><path class="trail" pathLength="1" d="M 314.9 912.7 A 230 230 0 0 1 158.2 726" stroke="url(#trail)"/><path class="tip" d="M 590 676 L 616 702 L 642 676" stroke="#b1441a"/></g></svg>
+<div class="ring" aria-hidden="true"></div>
 <div class="tap" aria-hidden="true"><div class="window"><img src="/img/tap.webp" alt=""><img class="splash" src="/img/tap-splash.webp" alt=""><img class="stream" src="/img/tap-stream.webp" alt=""></div>
 <svg class="check" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#15803d" stroke="#fff" stroke-width="2"/><path d="M8.5 14.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<div class="grip turn" role="slider" tabindex="0" aria-label="{c['grip']}" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-valuetext="{c['open']}" data-open="{c['open']}" data-shut="{c['shut']}"></div>
+<div class="grip turn" role="slider" tabindex="0" aria-label="{c['grip']}" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-valuetext="{c['open']}" data-begin="{c['open']}" data-end="{c['shut']}"></div>
 </div>
 <div class="frame"><div class="copy">
 <h1>{c['h1']}</h1>
-<p class="lead" data-status data-start="{c['start']}" data-done="{c['done']}" aria-live="polite">{c['start']}</p>
+<p class="lead" data-valve data-start="{c['start']}" data-done="{c['done']}" aria-live="polite">{c['start']}</p>
 <p class="soon">{c['soon']}</p>
 </div></div>
 </section>
+<section class="hinge"><div class="frame">
+<div class="copy"><h2>{c['hinge_h']}</h2>
+<p class="intro" data-hinge data-start="{c['hinge_start']}" data-done="{c['hinge_done']}" aria-live="polite">{c['hinge_start']}</p>
+<p class="after">{c['hinge_after']}</p></div>
+<div class="bench">
+<div class="cabinet"><img src="/img/cabinet.webp" alt="" width="480" height="480" loading="lazy"><img class="door" src="/img/cabinet-door.webp" alt="" loading="lazy"></div>
+<div class="lens" role="slider" tabindex="0" aria-label="{c['hinge_grip']}" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-valuetext="{c['hinge_open']}" data-begin="{c['hinge_open']}" data-end="{c['hinge_shut']}"><img src="/img/screw.webp" alt="" draggable="false"><img class="disc turn" src="/img/screw-disc.webp" alt="" draggable="false">
+<svg class="hint" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="trail2" gradientUnits="userSpaceOnUse" x1="53.2" y1="19.2" x2="80.7" y2="45.7"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff"/></linearGradient></defs>
+<g class="sweep"><path class="trail" pathLength="1" d="M 53.2 19.2 A 31 31 0 0 1 80.7 45.7" stroke="url(#trail2)"/><path class="tip" d="M 76.6 45.6 L 81 50 L 85.4 45.6" stroke="#fff"/></g></svg></div>
+</div>
+</div></section>
 <section class="rooms"><div class="frame">
 <h2>{c['rooms']}</h2>
 <p class="intro">{c['intro']}</p>
-<ul class="wall-row">
+<ul class="cards">
 {rooms}</ul>
+</div></section>
+<section class="save"><div class="frame">
+<div class="jar" aria-hidden="true"><img src="/img/jar.webp" alt="" width="558" height="684"><div class="well"></div><img class="glass" src="/img/jar-front.webp" alt=""></div>
+<div class="copy"><h2>{c['save_h']}</h2>
+<p class="intro">{c['save_p']}</p>
+<ul class="picks">{picks}</ul>
+<p class="sum" aria-live="polite"><strong data-total data-rate="{c['rate']}">{"₺4.400" if c['rate'] else "$110"}</strong> {c['save_total']}</p>
+<p class="less">{c['save_pro']}</p>
+<p class="note">{c['save_note']}</p></div>
+</div></section>
+<section class="speak"><div class="frame">
+<h2>{c['lang_h']}</h2>
+<p class="intro">{c['lang_p']}</p>
+<ul class="tongues">{tongues}</ul>
+<div class="says" lang="{said[0]}" aria-live="polite"><p>{said[2]}</p><p>{said[3]}</p></div>
 </div></section>
 <section class="pay"><div class="frame"><div>
 <div><h2>{c['free_h']}</h2><p>{c['free_p']}</p></div>
 <div><h2>{c['pro_h']}</h2><p>{c['pro_p']}</p></div>
 </div></div></section>'''
-    return shell(lang, '', c['title'], c['desc'], main, f'<script src="/valve.js?v={ver("valve.js")}" defer></script>\n')
+    return shell(lang, '', c['title'], c['desc'], main, f'<script src="/play.js?v={ver("play.js")}" defer></script>\n')
 
 
 def write(path, text):
