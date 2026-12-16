@@ -73,8 +73,8 @@ a:hover { text-decoration-thickness: 3px; }
 .turn { transform: rotate(var(--angle, 0deg)); transition: transform 0.28s cubic-bezier(0.3, 1.35, 0.5, 1); }
 .dragging .turn { transition: none; }
 .lever, .lever-shadow, .grip { position: absolute; }
-.lever { left: 46.667%; top: 48.818%; width: 7.2917%; height: 23.2558%; transform-origin: 49.27% 6.96%; }
-.lever-shadow { left: 44.82%; top: 47.94%; width: 12.2917%; height: 26.047%; opacity: 0.26; transform-origin: 49.57% 11.57%; }
+.lever { left: 46.602%; top: 48.527%; width: 7.2917%; height: 23.2558%; transform-origin: 49.27% 6.96%; }
+.lever-shadow { left: 44.755%; top: 47.649%; width: 12.2917%; height: 26.047%; opacity: 0.26; transform-origin: 49.57% 11.57%; }
 /* Wider than the lever so a finger finds it; only here does a touch not scroll the page */
 .grip { left: 39%; top: 46%; width: 22.5%; height: 29%; transform-origin: 50% 15.3%; cursor: grab; touch-action: none; border-radius: 60px; }
 .grip:focus-visible { outline-offset: -4px; border-radius: 60px; }
