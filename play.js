@@ -129,7 +129,11 @@
   const total = document.querySelector('[data-total]');
   const picks = [...document.querySelectorAll('.picks input')];
   const goal = picks.reduce((sum, p) => sum + Number(p.value), 0);
-  const money = (usd) => total.dataset.rate ? '₺' + String(usd * Number(total.dataset.rate)).replace(/\B(?=(\d{3})+$)/g, '.') : '$' + usd;
+  // The Turkish page gives each job its own lira price; the dollars still fill the jar
+  const lira = picks.some((p) => p.dataset.lira);
+  const money = (usd) => lira
+    ? '₺' + String(picks.reduce((sum, p) => sum + (p.checked ? Number(p.dataset.lira) : 0), 0)).replace(/\B(?=(\d{3})+$)/g, '.')
+    : '$' + usd;
   const fill = () => {
     const usd = picks.reduce((sum, p) => sum + (p.checked ? Number(p.value) : 0), 0);
     const count = usd ? Math.max(1, Math.round((usd / goal) ** 0.6 * PILE.length)) : 0;

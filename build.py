@@ -49,7 +49,7 @@ HOME = {
         hinge_after='In the app you also find the right hinge|and pick the right screwdriver.',
         save_h='Keep the call-out fee',
         save_p='Which of these would you do yourself? Pick them and watch the jar fill with what a visit would have cost.',
-        save_total='stays in your pocket', rate='',
+        save_total='stays in your pocket', lira=False,
         save_note='Rough estimates from the app. Real prices depend on where you live and the job.',
         save_pro='Fixcraft Pro costs less than a single home repair visit.',
         picks=[('Dripping faucet', 110, 1), ('Clogged sink', 95, 0), ('Running toilet', 90, 0), ('Bathtub silicone', 95, 0), ('Squeaky door', 75, 0), ('Shelf on the wall', 70, 0), ('Crooked cabinet door', 60, 0), ('Flat bike tire', 35, 0)],
@@ -86,10 +86,10 @@ HOME = {
         hinge_after='Uygulamada doğru menteşeyi de sen bulur,|doğru tornavidayı da sen seçersin.',
         save_h='Usta parası cebinde kalsın',
         save_p='Hangilerini kendin yapardın? Seç, ustaya vereceğin para kavanozda biriksin.',
-        save_total='cebinde kaldı', rate='25',
+        save_total='cebinde kaldı', lira=True,
         save_note='Uygulamadaki yaklaşık tutarlar. Gerçek fiyat bulunduğun yere ve işe göre değişir.',
         save_pro='Fixcraft Pro, tek bir usta ziyaretinden daha uygun.',
-        picks=[('Damlayan musluk', 110, 1), ('Tıkanan lavabo', 95, 0), ('Akan klozet', 90, 0), ('Küvet silikonu', 95, 0), ('Gıcırdayan kapı', 75, 0), ('Duvara raf', 70, 0), ('Yamuk dolap kapağı', 60, 0), ('Patlak bisiklet lastiği', 35, 0)],
+        picks=[('Damlayan musluk', 110, 1, 2750), ('Tıkanan lavabo', 95, 0, 2500), ('Akan klozet', 90, 0, 2250), ('Küvet silikonu', 95, 0, 2375), ('Gıcırdayan kapı', 75, 0, 1875), ('Duvara raf', 70, 0, 1750), ('Yamuk dolap kapağı', 60, 0, 2000), ('Patlak bisiklet lastiği', 35, 0, 300)],
         lang_h='Kendi dilinde öğren',
         lang_p='Dersler, güvenlik uyarıları ve sınavlar sekiz dilde de eksiksiz. Birine dokun, gör.',
         lang_on='tr',
@@ -295,7 +295,7 @@ def home(lang):
         free = f'{first} <span class="last">{last} <b>{c["free_tag"]}</b></span>'
         items = ''.join(f'<li>{lines(l) if "|" in l else l}</li>' for l in [free, *lessons[1:]])
         rooms += f'<li style="--wall:{wall}"><img src="{asset(photo)}" alt="" width="720" height="1080" loading="lazy"><div><h3>{name}</h3><ul>{items}</ul></div></li>\n'
-    picks = ''.join(f'<li><label><input type="checkbox" value="{usd}"{" checked" if on else ""}><span>{name}</span></label></li>' for name, usd, on in c['picks'])
+    picks = ''.join(f'<li><label><input type="checkbox" value="{usd}"{f" data-lira={tl[0]}" if tl else ""}{" checked" if on else ""}><span>{name}</span></label></li>' for name, usd, on, *tl in c['picks'])
     tongues = ''.join(f'<li><button type="button" lang="{k}" aria-pressed="{"true" if k == c["lang_on"] else "false"}" data-title="{html.escape(a)}" data-text="{html.escape(b)}">{n}</button></li>' for k, n, a, b in LANGS)
     said = next(l for l in LANGS if l[0] == c['lang_on'])
     main = f'''<section class="hero">
@@ -338,7 +338,7 @@ def home(lang):
 <div class="copy"><h2>{c['save_h']}</h2>
 <p class="intro">{lines(c['save_p'])}</p>
 <ul class="picks">{picks}</ul>
-<p class="sum" aria-live="polite"><strong data-total data-rate="{c['rate']}">{"₺2.750" if c['rate'] else "$110"}</strong> {c['save_total']}</p>
+<p class="sum" aria-live="polite"><strong data-total>{"₺2.750" if c['lira'] else "$110"}</strong> {c['save_total']}</p>
 <p class="less">{lines(c['save_pro'])}</p>
 <p class="note">{lines(c['save_note'])}</p></div>
 </div></section>
