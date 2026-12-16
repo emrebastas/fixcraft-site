@@ -144,7 +144,7 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800; }
 .cards > li:last-child { grid-column: 1 / -1; }
 .cards img { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
 .cards > li > div { position: relative; padding: 28px 0 28px 28px; width: 52%; }
-.cards h3 { font-size: 24px; letter-spacing: -0.025em; line-height: 1.15; }
+.cards h3 { font-size: clamp(27px, 2.3vw, 32px); letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
 .cards ul { list-style: none; padding: 0; margin-top: 16px; font-size: 16px; line-height: 1.32; }
 /* The shelf in the fourth photo starts further left */
 .cards > li:nth-child(4) ul { max-width: 246px; }
