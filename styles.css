@@ -158,9 +158,12 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800; }
 
 /* Savings jar */
 .save .frame { display: grid; grid-template-columns: 0.8fr 1fr; gap: clamp(32px, 7vw, 104px); align-items: center; }
-.jar { position: relative; width: min(100%, 400px); justify-self: center; container-type: inline-size; }
+.jar { position: relative; width: min(80%, 400px); justify-self: center; container-type: inline-size; }
 .jar > img { width: 100%; height: auto; }
 .jar .glass { position: absolute; inset: 0; height: 100%; }
+/* The lid lifts off the threads first, then moves aside and tips; closing runs the other way */
+.jar .lid { position: absolute; left: 17.92%; top: 1.46%; width: 64.16%; height: auto; transition: translate 0.24s 0.22s ease-in, transform 0.34s ease-in-out; }
+.jar.open .lid { translate: 0 -85%; transform: translateX(84%) rotate(42deg); transition: translate 0.24s ease-out, transform 0.42s 0.14s cubic-bezier(0.3, 0, 0.2, 1); }
 /* The open air above, the mouth, the neck and the rounded body: a note shows only there */
 .well { position: absolute; left: 16.13%; top: 17.54%; width: 67.74%; height: 74.56%; clip-path: polygon(-40% -80%, 140% -80%, 140% -3.7%, 88.4% -3.7%, 88.4% 6.5%, 95% 10.5%, 99% 15%, 100% 20%, 100% 85%, 98.4% 91%, 93.8% 95.6%, 87% 98.8%, 79% 100%, 21% 100%, 13% 98.8%, 6.2% 95.6%, 1.6% 91%, 0 85%, 0 20%, 1% 15%, 5% 10.5%, 11.6% 6.5%, 11.6% -3.7%, -40% -3.7%); }
 .well img { position: absolute; transform: rotate(var(--turn)) scaleX(var(--mirror)); }
@@ -232,6 +235,8 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800; }
   .save .copy { display: contents; }
   .save h2 { order: 1; } .save .intro { order: 2; } .save .jar { order: 3; width: min(50%, 210px); margin-top: 40px; } .save .picks { order: 4; margin-top: 22px; gap: 8px; }
   .save .sum { order: 5; margin-top: 24px; } .save .less { order: 6; } .save .note { order: 7; }
+  /* Room beside the jar, text above it: the lid goes further out and stays low */
+  .jar.open .lid { translate: 0 -46%; transform: translateX(98%) rotate(22deg); }
   .picks span { padding: 10px 15px; }
   .sum strong { display: block; margin-bottom: 4px; }
   .tongues { gap: 0 10px; }
@@ -247,5 +252,5 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800; }
   .lever, .lever-shadow, .trail, .sweep { animation: none; }
   .tip { animation: none; transform: rotate(var(--to)); }
   .ring { animation: none; opacity: 0.6; }
-  .turn, .hint, .door, .tap * { transition: none; }
+  .turn, .hint, .door, .tap *, .jar .lid { transition: none; }
 }

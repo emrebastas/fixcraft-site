@@ -86,7 +86,7 @@ HOME = {
         hinge_after='Uygulamada doğru menteşeyi de sen bulur,|doğru tornavidayı da sen seçersin.',
         save_h='Usta parası cebinde kalsın',
         save_p='Hangilerini kendin yapardın? Seç, ustaya vereceğin para kavanozda biriksin.',
-        save_total='cebinde kaldı', rate='40',
+        save_total='cebinde kaldı', rate='50',
         save_note='Uygulamadaki yaklaşık tutarlar. Gerçek fiyat bulunduğun yere ve işe göre değişir.',
         save_pro='Fixcraft Pro, tek bir usta ziyaretinden daha uygun.',
         picks=[('Damlayan musluk', 110, 1), ('Tıkanan lavabo', 95, 0), ('Akan klozet', 90, 0), ('Küvet silikonu', 95, 0), ('Gıcırdayan kapı', 75, 0), ('Duvara raf', 70, 0), ('Yamuk dolap kapağı', 60, 0), ('Patlak bisiklet lastiği', 35, 0)],
@@ -334,11 +334,11 @@ def home(lang):
 {rooms}</ul>
 </div></section>
 <section class="save"><div class="frame">
-<div class="jar" aria-hidden="true"><img src="{asset('jar.webp')}" alt="" width="1116" height="1368"><div class="well"></div><img class="glass" src="{asset('jar-front.webp')}" alt=""></div>
+<div class="jar" aria-hidden="true"><img src="{asset('jar.webp')}" alt="" width="1116" height="1368"><div class="well"></div><img class="glass" src="{asset('jar-front.webp')}" alt=""><img class="lid" src="{asset('jar-lid.webp')}" alt=""></div>
 <div class="copy"><h2>{c['save_h']}</h2>
 <p class="intro">{lines(c['save_p'])}</p>
 <ul class="picks">{picks}</ul>
-<p class="sum" aria-live="polite"><strong data-total data-rate="{c['rate']}">{"₺4.400" if c['rate'] else "$110"}</strong> {c['save_total']}</p>
+<p class="sum" aria-live="polite"><strong data-total data-rate="{c['rate']}">{"₺5.500" if c['rate'] else "$110"}</strong> {c['save_total']}</p>
 <p class="less">{lines(c['save_pro'])}</p>
 <p class="note">{lines(c['save_note'])}</p></div>
 </div></section>

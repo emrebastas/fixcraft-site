@@ -100,6 +100,7 @@
    * A note appears in the open air above the jar, goes straight down through the mouth and the neck,
    * then drifts to its place in the pile. Lengths are shares of the jar's width (cqw); the well is 67.74 x 91.4 of them.
    */
+  /** Returns when the note has landed, in ms from now. */
   const drop = (note, [photo, left, top, width, turn], wait) => {
     const rest = top * 0.914;
     const start = -8 - width * 0.6774 * RATIO[photo];
@@ -109,13 +110,21 @@
     const share = (2 * neck) / (whole + neck); // leaves the neck at the speed it got there with
     const x = (50 - left - width / 2) * 0.6774;
     const at = (y) => `${x}cqw ${y - rest}cqw`;
+    const time = 520 / share;
     note.animate([
       { translate: at(start), rotate: -turn * 0.4 + 'deg', opacity: 0, easing: 'cubic-bezier(0.3, 0, 0.7, 0.4)' },
       { translate: at(start + neck * 0.04), opacity: 1, offset: share * 0.25, easing: 'cubic-bezier(0.33, 0.1, 0.67, 0.45)' },
       { translate: at(past), rotate: -turn + 'deg', offset: share, easing: 'cubic-bezier(0.4, 0.4, 0.7, 1)' },
       { translate: '0 0', rotate: '0deg', opacity: 1 },
-    ], { duration: 520 / share, delay: wait, fill: 'backwards' });
+    ], { duration: time, delay: wait, fill: 'backwards' });
+    return wait + time;
   };
+  // As in the app: the lid comes off, the notes drop in and the lid goes back on
+  const jar = document.querySelector('.jar');
+  const LID_MS = 460;
+  let openSince = 0;
+  let landed = 0; // when the last note on its way is down
+  let shutting = 0;
   const well = document.querySelector('.well');
   const total = document.querySelector('[data-total]');
   const picks = [...document.querySelectorAll('.picks input')];
@@ -126,6 +135,13 @@
     const count = usd ? Math.max(1, Math.round((usd / goal) ** 0.6 * PILE.length)) : 0;
     total.textContent = money(usd);
     while (well.children.length > count) well.lastChild.remove();
+    const now = performance.now();
+    const falls = !still.matches && well.children.length < count;
+    if (falls && !jar.classList.contains('open')) {
+      jar.classList.add('open');
+      openSince = now;
+    }
+    const lidWait = Math.max(0, openSince + LID_MS - now);
     for (let i = well.children.length, n = 0; i < count; i++, n++) {
       const [photo, left, top, width, turn, mirror] = PILE[i];
       const note = new Image();
@@ -133,8 +149,11 @@
       note.alt = '';
       note.style.cssText = `left:${left}%;top:${top}%;width:${width}%;--turn:${turn}deg;--mirror:${mirror}`;
       well.append(note);
-      if (!still.matches) drop(note, PILE[i], n * 120);
+      if (falls) landed = Math.max(landed, now + drop(note, PILE[i], lidWait + n * 120));
     }
+    if (!falls) return;
+    clearTimeout(shutting);
+    shutting = setTimeout(() => jar.classList.remove('open'), landed - now + 160);
   };
   picks.forEach((p) => p.addEventListener('change', fill));
   // The first notes drop when the jar comes into view
@@ -142,7 +161,7 @@
     if (!seen[0].isIntersecting) return;
     me.disconnect();
     fill();
-  }, { threshold: 0.4 }).observe(document.querySelector('.jar'));
+  }, { threshold: 0.4 }).observe(jar);
 
   const says = document.querySelector('.says');
   document.querySelectorAll('.tongues button').forEach((b) => b.addEventListener('click', () => {
