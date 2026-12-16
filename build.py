@@ -103,7 +103,7 @@ TEXT = {
 <h2>What stays on your iPhone</h2>
 <ul>
 <li>Your progress: finished lessons and exams, badges, savings, ticked tools and quests.</li>
-<li>Your choices: language, wiring standard, reminders and votes for upcoming packs.</li>
+<li>Your choices: language, wiring standard and reminders.</li>
 </ul>
 <p>We do not receive any of this. Deleting the app deletes it from your iPhone. If you use iCloud or computer backups, Apple may include app data in your own backup.</p>
 <h2>Reminders</h2>
@@ -126,7 +126,7 @@ TEXT = {
 <h2>iPhone’unda kalanlar</h2>
 <ul>
 <li>İlerlemen: bitirdiğin dersler ve sınavlar, rozetler, birikim, işaretlediğin aletler ve görevler.</li>
-<li>Seçimlerin: dil, elektrik standardı, hatırlatıcılar ve gelecek paketlere verdiğin oylar.</li>
+<li>Seçimlerin: dil, elektrik standardı ve hatırlatıcılar.</li>
 </ul>
 <p>Bunların hiçbiri bize ulaşmaz. Uygulamayı silersen iPhone’undan da silinir. iCloud ya da bilgisayar yedeği kullanıyorsan Apple, uygulama verisini kendi yedeğine ekleyebilir.</p>
 <h2>Hatırlatıcılar</h2>
