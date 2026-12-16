@@ -146,6 +146,8 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800; }
 .cards > li > div { position: relative; padding: 28px 0 28px 28px; width: 52%; }
 .cards h3 { font-size: clamp(27px, 2.3vw, 32px); letter-spacing: -0.03em; line-height: 1.1; text-wrap: balance; }
 .cards ul { list-style: none; padding: 0; margin-top: 16px; font-size: 16px; line-height: 1.32; }
+/* The bike photo already fades into the card colour; the mask would wash out its rear wheel */
+.cards > li:last-child img { -webkit-mask-image: none; mask-image: none; }
 /* The shelf in the fourth photo starts further left */
 .cards > li:nth-child(4) ul { max-width: 246px; }
 .cards ul li { position: relative; padding-left: 17px; }
@@ -224,6 +226,7 @@ h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; font-weight: 800; }
   .cards > li, .cards > li:last-child { grid-column: auto; min-height: 330px; }
   .cards > li > div { padding: 24px 0 24px 24px; width: 54%; }
   .cards img { width: 56%; }
+  .cards > li:last-child img { width: 50%; }
   /* The jar stays in sight while picking */
   .save .frame { gap: 0; }
   .save .copy { display: contents; }

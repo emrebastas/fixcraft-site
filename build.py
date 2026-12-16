@@ -39,7 +39,7 @@ HOME = {
             ('furniture', '#eff1ee', 'Furniture', ['Straighten a crooked door with one screw', 'Free a stuck drawer,|firm up its handle', 'Save a stripped screw hole with toothpicks', 'Quiet a squeaky door']),
             ('electrical-us', '#d6d1c7', 'Electrical safety', ['Breaker tripped?|Check in the right order', 'Catch a hot outlet before it burns', 'Get a stuck bulb out safely', 'Never overload a power strip']),
             ('walls', '#e2dcd8', 'Walls and tools', ['Turn any screw without stripping it', 'Drill without hitting a wire', 'Hang a shelf that stays up', 'Lay a clean bead around the bathtub']),
-            ('bicycle', '#cfcfcb', 'Bicycle', ['Patch a flat and ride on', 'Stop brakes from rubbing', 'Tune gears that click', 'Refit a dropped chain in 20 seconds']),
+            ('bicycle', '#e7e7e5', 'Bicycle', ['Patch a flat and ride on', 'Stop brakes from rubbing', 'Tune gears that click', 'Refit a dropped chain in 20 seconds']),
         ],
         free_tag='Free',
         hinge_h='Straighten the door yourself',
@@ -76,7 +76,7 @@ HOME = {
             ('furniture', '#eff1ee', 'Mobilya', ['Yamuk kapağı tek vidayla düzelt', 'Takılan çekmeceyi kaydır,|kulbu sık', 'Boşa dönen vidayı kürdanla kurtar', 'Gıcırdayan kapıyı sustur']),
             ('electrical-eu', '#eaecec', 'Elektrik güvenliği', ['Sigorta attı:|önce neye bakmalı?', 'Isınan prizi yanmadan fark et', 'Sıkışan ampulü güvenle çıkar', 'Çoklu prize ne takılmaz, öğren']),
             ('walls', '#e2dcd8', 'Duvar ve aletler', ['Vidayı yalama etmeden sök', 'Kabloya değmeden duvarı del', 'Rafı bir daha düşmeyecek gibi as', 'Küvete usta işi silikon çek']),
-            ('bicycle', '#cfcfcb', 'Bisiklet', ['Patlak lastiği yamala,|yola devam et', 'Sürten freni ayarla', 'Şıkırdayan vitesi düzelt', 'Atan zinciri 20 saniyede tak']),
+            ('bicycle', '#e7e7e5', 'Bisiklet', ['Patlak lastiği yamala,|yola devam et', 'Sürten freni ayarla', 'Şıkırdayan vitesi düzelt', 'Atan zinciri 20 saniyede tak']),
         ],
         free_tag='Ücretsiz',
         hinge_h='Yamuk kapağı kendin düzelt',
@@ -290,10 +290,11 @@ def home(lang):
     c = HOME[lang]
     rooms = ''
     for img, wall, name, lessons in c['packs']:
+        photo = img + '.webp'
         first, last = lessons[0].rsplit(' ', 1)  # the tag never goes to a line of its own
         free = f'{first} <span class="last">{last} <b>{c["free_tag"]}</b></span>'
         items = ''.join(f'<li>{lines(l) if "|" in l else l}</li>' for l in [free, *lessons[1:]])
-        rooms += f'<li style="--wall:{wall}"><img src="/img/{img}.webp" alt="" width="720" height="1080" loading="lazy"><div><h3>{name}</h3><ul>{items}</ul></div></li>\n'
+        rooms += f'<li style="--wall:{wall}"><img src="{asset(photo)}" alt="" width="720" height="1080" loading="lazy"><div><h3>{name}</h3><ul>{items}</ul></div></li>\n'
     picks = ''.join(f'<li><label><input type="checkbox" value="{usd}"{" checked" if on else ""}><span>{name}</span></label></li>' for name, usd, on in c['picks'])
     tongues = ''.join(f'<li><button type="button" lang="{k}" aria-pressed="{"true" if k == c["lang_on"] else "false"}" data-title="{html.escape(a)}" data-text="{html.escape(b)}">{n}</button></li>' for k, n, a, b in LANGS)
     said = next(l for l in LANGS if l[0] == c['lang_on'])
