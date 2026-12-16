@@ -1,5 +1,5 @@
 """Run: python3 build.py   Writes every page of the site from the copy below (EN at /, TR at /tr/)."""
-import hashlib, html, os
+import hashlib, html, os, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://fixcraft.emrebastas.com'
@@ -31,22 +31,22 @@ HOME = {
         rooms='Twenty repairs in five rooms',
         intro='Find the part, pick the tool and turn it with your finger. If you pick the wrong one, you see what would go wrong. Every room ends with an exam.',
         free_h='Five lessons are free',
-        free_p='The first lesson in every room is yours to keep, with no account and no ads. You can also try the opening steps of every Pro lesson.',
+        free_p='The first lesson in every room is yours to keep,|with no account and no ads. You can also try the opening steps of every Pro lesson.',
         pro_h='Pro is a single payment',
-        pro_p='It opens all 20 lessons, the 5 exams and the full emergency library. There is no subscription, and future packs are included.',
+        pro_p='It opens all 20 lessons, the 5 exams|and the full emergency library. There is no subscription, and future packs are included.',
         packs=[
-            ('plumbing', '#e6e4e1', 'Plumbing', ['Stop the water in 10 seconds', 'Clear a clogged sink without chemicals', 'Silence a dripping faucet', 'Stop a toilet that keeps running']),
-            ('furniture', '#eff1ee', 'Furniture', ['Straighten a crooked door with one screw', 'Free a stuck drawer, firm up its handle', 'Save a stripped screw hole with toothpicks', 'Quiet a squeaky door']),
-            ('electrical-us', '#d6d1c7', 'Electrical safety', ['Breaker tripped? Check in the right order', 'Catch a hot outlet before it burns', 'Get a stuck bulb out safely', 'Never overload a power strip']),
+            ('plumbing', '#e6e4e1', 'Plumbing', ['Stop the water in 10 seconds', 'Clear a clogged sink without chemicals', 'Silence a dripping faucet', 'Stop a toilet that keeps running']),
+            ('furniture', '#eff1ee', 'Furniture', ['Straighten a crooked door with one screw', 'Free a stuck drawer,|firm up its handle', 'Save a stripped screw hole with toothpicks', 'Quiet a squeaky door']),
+            ('electrical-us', '#d6d1c7', 'Electrical safety', ['Breaker tripped?|Check in the right order', 'Catch a hot outlet before it burns', 'Get a stuck bulb out safely', 'Never overload a power strip']),
             ('walls', '#e2dcd8', 'Walls and tools', ['Turn any screw without stripping it', 'Drill without hitting a wire', 'Hang a shelf that stays up', 'Lay a clean bead around the bathtub']),
-            ('bicycle', '#cfcfcb', 'Bicycle', ['Patch a flat and ride on', 'Stop brakes from rubbing', 'Tune gears that click', 'Refit a dropped chain in 20 seconds']),
+            ('bicycle', '#cfcfcb', 'Bicycle', ['Patch a flat and ride on', 'Stop brakes from rubbing', 'Tune gears that click', 'Refit a dropped chain in 20 seconds']),
         ],
         free_tag='Free',
         hinge_h='Straighten the door yourself',
         hinge_start='The left door sags. Turn the screw a quarter turn clockwise and watch the door.',
         hinge_done='Level again. All it took was one screw and a quarter turn.',
         hinge_grip='Hinge adjustment screw', hinge_open='Door sagging', hinge_shut='Door level',
-        hinge_after='In the app you also find the right hinge and pick the right screwdriver.',
+        hinge_after='In the app you also find the right hinge|and pick the right screwdriver.',
         save_h='Keep the call-out fee',
         save_p='Which of these would you do yourself? Pick them and watch the jar fill with what a visit would have cost.',
         save_total='stays in your pocket', rate='',
@@ -68,22 +68,22 @@ HOME = {
         rooms='Beş bölümde yirmi tamir',
         intro='Parçayı bul, aleti seç, parmağınla çevir. Yanlışı seçersen neyin ters gideceğini görürsün. Her bölüm bir sınavla biter.',
         free_h='Beş ders ücretsiz',
-        free_p='Her bölümün ilk dersi hep senin: hesap açmak yok, reklam yok. Pro derslerin ilk adımlarını da deneyebilirsin.',
+        free_p='Her bölümün ilk dersi hep senin:|hesap açmak yok, reklam yok. Pro derslerin ilk adımlarını da deneyebilirsin.',
         pro_h='Pro için bir kez ödersin',
-        pro_p='20 dersin tamamı, 5 sınav ve bütün acil durum rehberleri açılır. Abonelik yoktur, gelecek paketler de dahildir.',
+        pro_p='20 dersin tamamı, 5 sınav|ve bütün acil durum rehberleri açılır. Abonelik yoktur, gelecek paketler de dahildir.',
         packs=[
-            ('plumbing', '#e6e4e1', 'Su tesisatı', ['Suyu 10 saniyede kes', 'Tıkanan lavaboyu kimyasalsız aç', 'Damlayan musluğu sustur', 'Durmadan akan klozeti durdur']),
-            ('furniture', '#eff1ee', 'Mobilya', ['Yamuk kapağı tek vidayla düzelt', 'Takılan çekmeceyi kaydır, kulbu sık', 'Boşa dönen vidayı kürdanla kurtar', 'Gıcırdayan kapıyı sustur']),
-            ('electrical-eu', '#eaecec', 'Elektrik güvenliği', ['Sigorta attı: önce neye bakmalı?', 'Isınan prizi yanmadan fark et', 'Sıkışan ampulü güvenle çıkar', 'Çoklu prize ne takılmaz, öğren']),
+            ('plumbing', '#e6e4e1', 'Su tesisatı', ['Suyu 10 saniyede kes', 'Tıkanan lavaboyu kimyasalsız aç', 'Damlayan musluğu sustur', 'Durmadan akan klozeti durdur']),
+            ('furniture', '#eff1ee', 'Mobilya', ['Yamuk kapağı tek vidayla düzelt', 'Takılan çekmeceyi kaydır,|kulbu sık', 'Boşa dönen vidayı kürdanla kurtar', 'Gıcırdayan kapıyı sustur']),
+            ('electrical-eu', '#eaecec', 'Elektrik güvenliği', ['Sigorta attı:|önce neye bakmalı?', 'Isınan prizi yanmadan fark et', 'Sıkışan ampulü güvenle çıkar', 'Çoklu prize ne takılmaz, öğren']),
             ('walls', '#e2dcd8', 'Duvar ve aletler', ['Vidayı yalama etmeden sök', 'Kabloya değmeden duvarı del', 'Rafı bir daha düşmeyecek gibi as', 'Küvete usta işi silikon çek']),
-            ('bicycle', '#cfcfcb', 'Bisiklet', ['Patlak lastiği yamala, yola devam et', 'Sürten freni ayarla', 'Şıkırdayan vitesi düzelt', 'Atan zinciri 20 saniyede tak']),
+            ('bicycle', '#cfcfcb', 'Bisiklet', ['Patlak lastiği yamala,|yola devam et', 'Sürten freni ayarla', 'Şıkırdayan vitesi düzelt', 'Atan zinciri 20 saniyede tak']),
         ],
         free_tag='Ücretsiz',
         hinge_h='Yamuk kapağı kendin düzelt',
         hinge_start='Soldaki kapak sarkmış. Vidayı saat yönünde çeyrek tur çevir, kapağı izle.',
         hinge_done='Kapak düzeldi. Tek vida, çeyrek tur yetti.',
         hinge_grip='Menteşe ayar vidası', hinge_open='Kapak sarkık', hinge_shut='Kapak düz',
-        hinge_after='Uygulamada doğru menteşeyi de sen bulur, doğru tornavidayı da sen seçersin.',
+        hinge_after='Uygulamada doğru menteşeyi de sen bulur,|doğru tornavidayı da sen seçersin.',
         save_h='Usta parası cebinde kalsın',
         save_p='Hangilerini kendin yapardın? Seç, ustaya vereceğin para kavanozda biriksin.',
         save_total='cebinde kaldı', rate='40',
@@ -232,6 +232,16 @@ LANGS = [  # the app's own welcome screen in each language (src/i18n/locales)
 ]
 
 
+def lines(text):
+    """Each sentence in a box of its own, so a line ends with a sentence wherever it fits. play.js does the same.
+    A | in the copy marks one more good place to break."""
+    return ' '.join(f'<span class="line">{t}</span>' for t in re.split(r'(?<=[.!?。])\s*(?=\S)|\|', text))
+
+
+def asset(name):
+    return f'/img/{name}?v={ver("img/" + name)}'
+
+
 def shell(lang, path, title, desc, main, script=''):
     u = UI[lang]
     en, tr = f'/{path}', f'/tr/{path}'
@@ -280,7 +290,9 @@ def home(lang):
     c = HOME[lang]
     rooms = ''
     for img, wall, name, lessons in c['packs']:
-        items = ''.join(f'<li>{l}{" <b>" + c["free_tag"] + "</b>" if i == 0 else ""}</li>' for i, l in enumerate(lessons))
+        first, last = lessons[0].rsplit(' ', 1)  # the tag never goes to a line of its own
+        free = f'{first} <span class="last">{last} <b>{c["free_tag"]}</b></span>'
+        items = ''.join(f'<li>{lines(l) if "|" in l else l}</li>' for l in [free, *lessons[1:]])
         rooms += f'<li style="--wall:{wall}"><img src="/img/{img}.webp" alt="" width="720" height="1080" loading="lazy"><div><h3>{name}</h3><ul>{items}</ul></div></li>\n'
     picks = ''.join(f'<li><label><input type="checkbox" value="{usd}"{" checked" if on else ""}><span>{name}</span></label></li>' for name, usd, on in c['picks'])
     tongues = ''.join(f'<li><button type="button" lang="{k}" aria-pressed="{"true" if k == c["lang_on"] else "false"}" data-title="{html.escape(a)}" data-text="{html.escape(b)}">{n}</button></li>' for k, n, a, b in LANGS)
@@ -290,8 +302,8 @@ def home(lang):
 <img class="wall" src="/img/valve.webp" alt="" width="1152" height="2064" fetchpriority="high" draggable="false">
 <img class="lever-shadow turn" src="/img/lever-shadow.webp" alt="" draggable="false">
 <img class="lever turn" src="/img/lever.webp" alt="" draggable="false">
-<svg class="hint" viewBox="0 0 768 1376" aria-hidden="true"><defs><linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="315" y1="913" x2="158" y2="726"><stop offset="0" stop-color="#b1441a" stop-opacity="0"/><stop offset=".7" stop-color="#b1441a"/></linearGradient></defs>
-<g class="sweep"><path class="trail" pathLength="1" d="M 314.9 912.7 A 230 230 0 0 1 158.2 726" stroke="url(#trail)"/><path class="tip" d="M 590 676 L 616 702 L 642 676" stroke="#b1441a"/></g></svg>
+<svg class="hint" viewBox="0 0 768 1376" aria-hidden="true"><defs><linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="315" y1="913" x2="158" y2="726"><stop offset="0" stop-color="#cf5217" stop-opacity="0"/><stop offset=".7" stop-color="#cf5217"/></linearGradient></defs>
+<g class="sweep"><path class="trail" pathLength="1" d="M 314.9 912.7 A 230 230 0 0 1 158.2 726" stroke="url(#trail)"/><path class="tip" d="M 590 676 L 616 702 L 642 676" stroke="#cf5217"/></g></svg>
 <div class="ring" aria-hidden="true"></div>
 <div class="tap" aria-hidden="true"><div class="window"><img src="/img/tap.webp" alt=""><img class="splash" src="/img/tap-splash.webp" alt=""><img class="stream" src="/img/tap-stream.webp" alt=""></div>
 <svg class="check" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#15803d" stroke="#fff" stroke-width="2"/><path d="M8.5 14.5l3.7 3.7 7.3-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -299,45 +311,45 @@ def home(lang):
 </div>
 <div class="frame"><div class="copy">
 <h1>{c['h1']}</h1>
-<p class="lead" data-valve data-start="{c['start']}" data-done="{c['done']}" aria-live="polite">{c['start']}</p>
+<p class="lead" data-valve data-start="{c['start']}" data-done="{c['done']}" aria-live="polite">{lines(c['start'])}</p>
 <p class="soon">{c['soon']}</p>
 </div></div>
 </section>
 <section class="hinge"><div class="frame">
 <div class="copy"><h2>{c['hinge_h']}</h2>
-<p class="intro" data-hinge data-start="{c['hinge_start']}" data-done="{c['hinge_done']}" aria-live="polite">{c['hinge_start']}</p>
-<p class="after">{c['hinge_after']}</p></div>
+<p class="intro" data-hinge data-start="{c['hinge_start']}" data-done="{c['hinge_done']}" aria-live="polite">{lines(c['hinge_start'])}</p>
+<p class="after">{lines(c['hinge_after'])}</p></div>
 <div class="bench">
 <div class="cabinet"><img src="/img/cabinet.webp" alt="" width="480" height="480" loading="lazy"><img class="door" src="/img/cabinet-door.webp" alt="" loading="lazy"></div>
-<div class="lens" role="slider" tabindex="0" aria-label="{c['hinge_grip']}" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-valuetext="{c['hinge_open']}" data-begin="{c['hinge_open']}" data-end="{c['hinge_shut']}"><img src="/img/screw.webp" alt="" draggable="false"><img class="disc turn" src="/img/screw-disc.webp" alt="" draggable="false">
-<svg class="hint" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="trail2" gradientUnits="userSpaceOnUse" x1="53.2" y1="19.2" x2="80.7" y2="45.7"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff"/></linearGradient></defs>
-<g class="sweep"><path class="trail" pathLength="1" d="M 53.2 19.2 A 31 31 0 0 1 80.7 45.7" stroke="url(#trail2)"/><path class="tip" d="M 76.6 45.6 L 81 50 L 85.4 45.6" stroke="#fff"/></g></svg></div>
+<div class="lens" role="slider" tabindex="0" aria-label="{c['hinge_grip']}" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0" aria-valuetext="{c['hinge_open']}" data-begin="{c['hinge_open']}" data-end="{c['hinge_shut']}"><img src="{asset('screw.webp')}" alt="" draggable="false"><img class="disc turn" src="{asset('screw-disc.webp')}" alt="" draggable="false">
+<svg class="hint" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="trail2" gradientUnits="userSpaceOnUse" x1="53.2" y1="19.2" x2="80.7" y2="45.7"><stop offset="0" stop-color="#cf5217" stop-opacity="0"/><stop offset=".7" stop-color="#cf5217"/></linearGradient></defs>
+<g class="sweep"><path class="trail" pathLength="1" d="M 53.2 19.2 A 31 31 0 0 1 80.7 45.7" stroke="url(#trail2)"/><path class="tip" d="M 76.6 45.6 L 81 50 L 85.4 45.6" stroke="#cf5217"/></g></svg></div>
 </div>
 </div></section>
 <section class="rooms"><div class="frame">
 <h2>{c['rooms']}</h2>
-<p class="intro">{c['intro']}</p>
+<p class="intro">{lines(c['intro'])}</p>
 <ul class="cards">
 {rooms}</ul>
 </div></section>
 <section class="save"><div class="frame">
-<div class="jar" aria-hidden="true"><img src="/img/jar.webp" alt="" width="558" height="684"><div class="well"></div><img class="glass" src="/img/jar-front.webp" alt=""></div>
+<div class="jar" aria-hidden="true"><img src="{asset('jar.webp')}" alt="" width="1116" height="1368"><div class="well"></div><img class="glass" src="{asset('jar-front.webp')}" alt=""></div>
 <div class="copy"><h2>{c['save_h']}</h2>
-<p class="intro">{c['save_p']}</p>
+<p class="intro">{lines(c['save_p'])}</p>
 <ul class="picks">{picks}</ul>
 <p class="sum" aria-live="polite"><strong data-total data-rate="{c['rate']}">{"₺4.400" if c['rate'] else "$110"}</strong> {c['save_total']}</p>
-<p class="less">{c['save_pro']}</p>
-<p class="note">{c['save_note']}</p></div>
+<p class="less">{lines(c['save_pro'])}</p>
+<p class="note">{lines(c['save_note'])}</p></div>
 </div></section>
 <section class="speak"><div class="frame">
 <h2>{c['lang_h']}</h2>
-<p class="intro">{c['lang_p']}</p>
+<p class="intro">{lines(c['lang_p'])}</p>
 <ul class="tongues">{tongues}</ul>
-<div class="says" lang="{said[0]}" aria-live="polite"><p>{said[2]}</p><p>{said[3]}</p></div>
+<div class="says" lang="{said[0]}" aria-live="polite"><p>{said[2]}</p><p>{lines(said[3])}</p></div>
 </div></section>
 <section class="pay"><div class="frame"><div>
-<div><h2>{c['free_h']}</h2><p>{c['free_p']}</p></div>
-<div><h2>{c['pro_h']}</h2><p>{c['pro_p']}</p></div>
+<div><h2>{c['free_h']}</h2><p>{lines(c['free_p'])}</p></div>
+<div><h2>{c['pro_h']}</h2><p>{lines(c['pro_p'])}</p></div>
 </div></div></section>'''
     return shell(lang, '', c['title'], c['desc'], main, f'<script src="/play.js?v={ver("play.js")}" defer></script>\n')
 
