@@ -33,7 +33,7 @@ HOME = {
         free_h='Five lessons are free',
         free_p='The first lesson in every room is yours to keep,|with no account and no ads. You can also try the opening steps of every Pro lesson.',
         pro_h='Pro is a single payment',
-        pro_p='It opens all 20 lessons, the 5 exams|and the full emergency library. There is no subscription, and future packs are included.',
+        pro_p='It opens all 20 lessons, the 5 exams|and the full emergency library. There is no subscription, and future updates are included.',
         packs=[
             ('plumbing', '#e6e4e1', 'Plumbing', ['Stop the water in 10 seconds', 'Clear a clogged sink without chemicals', 'Silence a dripping faucet', 'Stop a toilet that keeps running']),
             ('furniture', '#eff1ee', 'Furniture', ['Straighten a crooked door with one screw', 'Free a stuck drawer,|firm up its handle', 'Save a stripped screw hole with toothpicks', 'Quiet a squeaky door']),
@@ -70,7 +70,7 @@ HOME = {
         free_h='Beş ders ücretsiz',
         free_p='Her bölümün ilk dersi hep senin:|hesap açmak yok, reklam yok. Pro derslerin ilk adımlarını da deneyebilirsin.',
         pro_h='Pro için bir kez ödersin',
-        pro_p='20 dersin tamamı, 5 sınav|ve bütün acil durum rehberleri açılır. Abonelik yoktur, gelecek paketler de dahildir.',
+        pro_p='20 dersin tamamı, 5 sınav|ve bütün acil durum rehberleri açılır. Abonelik yoktur, gelecek güncellemeler de dahildir.',
         packs=[
             ('plumbing', '#e6e4e1', 'Su tesisatı', ['Suyu 10 saniyede kes', 'Tıkanan lavaboyu kimyasalsız aç', 'Damlayan musluğu sustur', 'Durmadan akan klozeti durdur']),
             ('furniture', '#eff1ee', 'Mobilya', ['Yamuk kapağı tek vidayla düzelt', 'Takılan çekmeceyi kaydır,|kulbu sık', 'Boşa dönen vidayı kürdanla kurtar', 'Gıcırdayan kapıyı sustur']),
