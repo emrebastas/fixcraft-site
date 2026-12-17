@@ -143,7 +143,7 @@ TEXT = {
 <h2>Çocuklar</h2>
 <p>Fixcraft çocuklardan bilerek kişisel bilgi toplamaz.</p>
 <h2>Bu site</h2>
-<p>Sitede çerez ve ziyaretçi ölçümü yok. Site GitHub Pages’te durur. GitHub, güvenlik için IP adresi gibi sunucu kayıtları tutabilir.</p>
+<p>Sitede çerez ve ziyaretçi ölçümü yok. Site GitHub Pages’te barındırılır. GitHub, güvenlik için IP adresi gibi sunucu kayıtları tutabilir.</p>
 <h2>Hakların ve iletişim</h2>
 <p>Bu verilerden Türkiye’deki bağımsız geliştirici Emre Baştaş sorumludur (veri sorumlusu). Adres: {MAIL}.</p>
 <p>Satın alma verilerini aldığın ürünü sana sunmak için, toplam satış sayılarını ise uygulamanın durumunu görmekteki meşru menfaatimiz için kullanırız. Hakkında ne tuttuğumuzu sorabilir, düzeltilmesini, silinmesini ya da sınırlanmasını isteyebilir, kullanılmasına itiraz edebilirsin. KVKK’nın 11. maddesindeki hakların saklıdır. Kişisel Verileri Koruma Kurumu’na ya da ülkendeki veri koruma kurumuna şikâyette de bulunabilirsin.</p>
@@ -170,7 +170,7 @@ TEXT = {
 <h2>Refunds</h2>
 <p>Apple handles payments and decides on refunds. You can ask for one at <a href="{REFUND}">reportaproblem.apple.com</a>. Your legal rights as a consumer are not affected.</p>
 <h2>Contact</h2>
-<p>Fixcraft is made by Emre Baştaş. Write to {MAIL}.</p>'''),
+<p>Fixcraft is developed by Emre Baştaş. Write to {MAIL}.</p>'''),
         'tr': ('Kullanım koşulları', 'Fixcraft’ı kullanma, Pro satın alma ve güvenli tamir koşulları.', 'Son güncelleme: 18 Aralık 2026', f'''
 <p class="summary">Pro için bir kez ödersin. Fixcraft sık görülen tamirleri öğretir, bir işin senin için güvenli olup olmadığına sen karar verirsin.</p>
 <h2>Lisans</h2>
@@ -191,7 +191,7 @@ TEXT = {
 <h2>İade</h2>
 <p>Ödemeyi Apple alır, iadeye de Apple karar verir. İade isteğini <a href="{REFUND}">reportaproblem.apple.com</a> adresinden yapabilirsin. Tüketici olarak yasal hakların saklıdır.</p>
 <h2>İletişim</h2>
-<p>Fixcraft’ı Emre Baştaş yapıyor. Adres: {MAIL}.</p>'''),
+<p>Fixcraft’ı Emre Baştaş geliştiriyor. Adres: {MAIL}.</p>'''),
     },
     'support': {
         'en': ('Support', 'Help with Fixcraft: restoring Pro, refunds, reminders and contact.', '', f'''
