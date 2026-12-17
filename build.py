@@ -98,8 +98,8 @@ HOME = {
 
 TEXT = {
     'privacy': {
-        'en': ('Privacy policy', 'What Fixcraft stores on your iPhone and what Apple and RevenueCat process when you buy Pro.', 'Last updated: 16 December 2026', f'''
-<p class="summary">Fixcraft has no accounts, no ads and no tracking. What you do in the app stays on your iPhone. Only a purchase involves anyone else.</p>
+        'en': ('Privacy policy', 'What Fixcraft stores on your iPhone and what Apple and RevenueCat process when you buy Pro.', 'Last updated: 18 December 2026', f'''
+<p class="summary">Fixcraft has no accounts, no ads and no tracking. What you do in the app stays on your iPhone. Nothing leaves it unless you buy or restore Pro, share a skill card or email us.</p>
 <h2>What stays on your iPhone</h2>
 <ul>
 <li>Your progress: finished lessons and exams, badges, savings, ticked tools and quests.</li>
@@ -107,22 +107,24 @@ TEXT = {
 </ul>
 <p>We do not receive any of this. Deleting the app deletes it from your iPhone. If you use iCloud or computer backups, Apple may include app data in your own backup.</p>
 <h2>Reminders</h2>
-<p>If you turn on a maintenance reminder, the app asks for permission to send notifications. Your iPhone schedules them itself; nothing is sent to a server.</p>
+<p>If you turn on a maintenance reminder, the app asks for permission to send notifications. Your iPhone schedules them itself; nothing is sent to a server. You can take the permission back at any time in your iPhone’s Settings, under Notifications.</p>
 <h2>Sharing a skill card</h2>
 <p>The card is made on your iPhone. It goes only where you choose to send it.</p>
 <h2>Buying Pro</h2>
-<p>Apple handles the payment. We never see your name, card or Apple Account details. To confirm and restore purchases we use RevenueCat, which receives a random ID, the purchase record and basic technical details such as the app version, device type and country. It is not used for advertising. See <a href="https://www.revenuecat.com/privacy">RevenueCat’s privacy policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
+<p>Apple handles the payment. We never see your name, card or Apple Account details. To confirm and restore purchases, and to see overall sales numbers, we use RevenueCat. It receives a random ID, the purchase record and basic technical details such as the app version, device type and country. None of this is used for advertising or tracking.</p>
+<p>RevenueCat processes this data for us and must protect it at least as well as this policy describes. It may do so outside your country, including in the United States. The record is kept for as long as it is needed to restore your purchase or the law requires it. To have it deleted, email us; restoring Pro may then stop working. See <a href="https://www.revenuecat.com/privacy">RevenueCat’s privacy policy</a> and <a href="https://www.apple.com/legal/privacy/">Apple’s privacy policy</a>.</p>
 <h2>Writing to us</h2>
-<p>If you email us, we use your address and message only to answer you. Ask and we will delete them.</p>
+<p>If you email us, we use your address and message only to answer you and to consider your idea. We delete them when they are no longer needed, or sooner if you ask.</p>
 <h2>Children</h2>
 <p>Fixcraft does not knowingly collect personal information from children.</p>
 <h2>This website</h2>
 <p>This site sets no cookies and has no analytics. It is hosted on GitHub Pages, which may keep server logs such as IP addresses for security.</p>
 <h2>Your rights and contact</h2>
-<p>You can ask what we hold about you, or ask us to correct or delete it. Fixcraft is made by Emre Baştaş. Write to {MAIL}.</p>
+<p>Emre Baştaş, an independent developer in Türkiye, is responsible for this data (the data controller). Write to {MAIL}.</p>
+<p>We use purchase data to deliver what you bought, and overall sales numbers because we have a legitimate interest in knowing how the app is doing. You can ask what we hold about you, ask us to correct, delete or restrict it, or object to its use. You can also complain to the data protection authority in your country.</p>
 <p>If this policy changes, the new version and its date appear on this page.</p>'''),
-        'tr': ('Gizlilik politikası', 'Fixcraft iPhone’unda neleri saklar, Pro alırken Apple ve RevenueCat neleri işler.', 'Son güncelleme: 16 Aralık 2026', f'''
-<p class="summary">Fixcraft’ta hesap, reklam ve takip yok. Uygulamada yaptıkların iPhone’unda kalır. Yalnız satın alma sırasında başkaları devreye girer.</p>
+        'tr': ('Gizlilik politikası', 'Fixcraft iPhone’unda neleri saklar, Pro alırken Apple ve RevenueCat neleri işler.', 'Son güncelleme: 18 Aralık 2026', f'''
+<p class="summary">Fixcraft’ta hesap, reklam ve takip yok. Uygulamada yaptıkların iPhone’unda kalır. Pro almadıkça ya da geri yüklemedikçe, kart paylaşmadıkça veya bize yazmadıkça dışarı hiçbir şey çıkmaz.</p>
 <h2>iPhone’unda kalanlar</h2>
 <ul>
 <li>İlerlemen: bitirdiğin dersler ve sınavlar, rozetler, birikim, işaretlediğin aletler ve görevler.</li>
@@ -130,33 +132,36 @@ TEXT = {
 </ul>
 <p>Bunların hiçbiri bize ulaşmaz. Uygulamayı silersen iPhone’undan da silinir. iCloud ya da bilgisayar yedeği kullanıyorsan Apple, uygulama verisini kendi yedeğine ekleyebilir.</p>
 <h2>Hatırlatıcılar</h2>
-<p>Bir bakım hatırlatıcısını açarsan uygulama bildirim izni ister. Bildirimi iPhone’un kendisi kurar, sunucuya bir şey gönderilmez.</p>
+<p>Bir bakım hatırlatıcısını açarsan uygulama bildirim izni ister. Bildirimi iPhone’un kendisi kurar, sunucuya bir şey gönderilmez. İzni istediğin zaman iPhone’un Ayarlar uygulamasında, Bildirimler’den geri alabilirsin.</p>
 <h2>Beceri kartını paylaşmak</h2>
 <p>Kart iPhone’unda hazırlanır. Yalnız senin seçtiğin yere gider.</p>
 <h2>Pro satın almak</h2>
-<p>Ödemeyi Apple alır. Adını, kartını ve Apple hesabı bilgilerini görmeyiz. Satın almayı doğrulamak ve geri yüklemek için RevenueCat kullanırız. RevenueCat’e rastgele bir kimlik, satın alma kaydı ve uygulama sürümü, cihaz türü, ülke gibi temel teknik bilgiler gider. Bunlar reklam için kullanılmaz. Ayrıntılar: <a href="https://www.revenuecat.com/privacy">RevenueCat gizlilik politikası</a>, <a href="https://www.apple.com/legal/privacy/">Apple gizlilik politikası</a>.</p>
+<p>Ödemeyi Apple alır. Adını, kartını ve Apple hesabı bilgilerini görmeyiz. Satın almayı doğrulamak, geri yüklemek ve toplam satış sayılarını görmek için RevenueCat kullanırız. RevenueCat’e rastgele bir kimlik, satın alma kaydı ve uygulama sürümü, cihaz türü, ülke gibi temel teknik bilgiler gider. Bunların hiçbiri reklam ya da takip için kullanılmaz.</p>
+<p>RevenueCat bu verileri bizim adımıza işler ve en az bu metinde anlatılan düzeyde korumak zorundadır. Veriler ABD dahil başka ülkelerde işlenebilir. Kayıt, satın almanı geri yüklemek için gerektiği ya da yasa istediği sürece saklanır. Silinmesini istersen bize yaz; o zaman Pro’yu geri yükleme çalışmayabilir. Ayrıntılar: <a href="https://www.revenuecat.com/privacy">RevenueCat gizlilik politikası</a>, <a href="https://www.apple.com/legal/privacy/">Apple gizlilik politikası</a>.</p>
 <h2>Bize yazmak</h2>
-<p>E-posta gönderirsen adresini ve mesajını yalnız sana cevap vermek için kullanırız. İstersen sileriz.</p>
+<p>E-posta gönderirsen adresini ve mesajını yalnız sana cevap vermek ve fikrini değerlendirmek için kullanırız. Gerek kalmayınca, istersen daha önce sileriz.</p>
 <h2>Çocuklar</h2>
 <p>Fixcraft çocuklardan bilerek kişisel bilgi toplamaz.</p>
 <h2>Bu site</h2>
 <p>Sitede çerez ve ziyaretçi ölçümü yok. Site GitHub Pages’te durur. GitHub, güvenlik için IP adresi gibi sunucu kayıtları tutabilir.</p>
 <h2>Hakların ve iletişim</h2>
-<p>Hakkında ne tuttuğumuzu sorabilir, düzeltilmesini ya da silinmesini isteyebilirsin. Fixcraft’ı Emre Baştaş yapıyor. Adres: {MAIL}.</p>
+<p>Bu verilerden Türkiye’deki bağımsız geliştirici Emre Baştaş sorumludur (veri sorumlusu). Adres: {MAIL}.</p>
+<p>Satın alma verilerini aldığın ürünü sana sunmak için, toplam satış sayılarını ise uygulamanın durumunu görmekteki meşru menfaatimiz için kullanırız. Hakkında ne tuttuğumuzu sorabilir, düzeltilmesini, silinmesini ya da sınırlanmasını isteyebilir, kullanılmasına itiraz edebilirsin. KVKK’nın 11. maddesindeki hakların saklıdır. Kişisel Verileri Koruma Kurumu’na ya da ülkendeki veri koruma kurumuna şikâyette de bulunabilirsin.</p>
 <p>Bu metin değişirse yeni hâli ve tarihi bu sayfada yer alır.</p>'''),
     },
     'terms': {
-        'en': ('Terms of use', 'The terms for using Fixcraft, buying Pro and doing repairs safely.', 'Last updated: 17 December 2026', f'''
+        'en': ('Terms of use', 'The terms for using Fixcraft, buying Pro and doing repairs safely.', 'Last updated: 18 December 2026', f'''
 <p class="summary">Pro is a single payment. Fixcraft teaches common repairs, but you decide whether a job is safe for you to do.</p>
-<h2>The licence</h2>
-<p>Your use of the app is covered by <a href="{EULA}">Apple’s standard licence agreement</a>. The points below add to it.</p>
+<h2>The license</h2>
+<p>Your use of the app is covered by <a href="{EULA}">Apple’s standard license agreement</a>. The points below add to it.</p>
 <h2>Repair safely</h2>
 <ul>
 <li>Lessons are general information. Your home, your parts and your local rules may differ.</li>
 <li>Before electrical work, switch off the breaker and test that the power is off. Before plumbing work, shut off the water.</li>
 <li>In some places the law allows only licensed professionals to do certain work. Follow your local rules.</li>
-<li>After working on bicycle brakes, test them at walking pace before you ride.</li>
-<li>If you are unsure, or you notice burning, sparks, a gas smell or a leak you cannot stop, leave it and call a professional. In danger, call your local emergency number.</li>
+<li>After working on bicycle brakes, first stand beside the bike, squeeze the levers and push it to check that they hold. Then test them slowly, away from traffic.</li>
+<li>If you are unsure, or there is a water leak you cannot stop, leave the job and call a professional.</li>
+<li>If you notice a gas smell, smoke, burning or sparks, do not touch switches or use a flame. Get out and call your local emergency number from a safe place.</li>
 </ul>
 <p>An exam or badge in the app is not a professional qualification.</p>
 <h2>Fixcraft Pro</h2>
@@ -166,7 +171,7 @@ TEXT = {
 <p>Apple handles payments and decides on refunds. You can ask for one at <a href="{REFUND}">reportaproblem.apple.com</a>. Your legal rights as a consumer are not affected.</p>
 <h2>Contact</h2>
 <p>Fixcraft is made by Emre Baştaş. Write to {MAIL}.</p>'''),
-        'tr': ('Kullanım koşulları', 'Fixcraft’ı kullanma, Pro satın alma ve güvenli tamir koşulları.', 'Son güncelleme: 17 Aralık 2026', f'''
+        'tr': ('Kullanım koşulları', 'Fixcraft’ı kullanma, Pro satın alma ve güvenli tamir koşulları.', 'Son güncelleme: 18 Aralık 2026', f'''
 <p class="summary">Pro için bir kez ödersin. Fixcraft sık görülen tamirleri öğretir, bir işin senin için güvenli olup olmadığına sen karar verirsin.</p>
 <h2>Lisans</h2>
 <p>Uygulamayı kullanımın <a href="{EULA}">Apple’ın standart lisans sözleşmesine</a> (İngilizce) bağlıdır. Aşağıdakiler ona ektir.</p>
@@ -174,9 +179,10 @@ TEXT = {
 <ul>
 <li>Dersler genel bilgidir. Evin, parçaların ve bulunduğun yerin kuralları farklı olabilir.</li>
 <li>Elektrik işinden önce sigortayı kapat ve elektriğin kesildiğini ölçerek doğrula. Su işinden önce suyu kes.</li>
-<li>Bazı yerlerde belirli işleri yalnız yetkili ustalar yapabilir. Bulunduğun yerin kurallarına uy.</li>
-<li>Bisikletin freniyle uğraştıktan sonra yola çıkmadan önce yürüme hızında dene.</li>
-<li>Emin değilsen ya da yanık, kıvılcım, gaz kokusu veya durduramadığın bir sızıntı varsa işi bırak, ustayı çağır. Tehlike varsa 112’yi ya da bulunduğun ülkenin acil numarasını ara.</li>
+<li>Bazı yerlerde yasa, belirli işleri yalnız yetkili ustaların yapmasına izin verir. Bulunduğun yerin kurallarına uy.</li>
+<li>Bisikletin freniyle uğraştıktan sonra önce bisikletin yanında dur, kolları sık ve iterek frenin tuttuğunu gör. Sonra trafikten uzakta, yavaşça dene.</li>
+<li>Emin değilsen ya da durduramadığın bir su sızıntısı varsa işi bırak, ustayı çağır.</li>
+<li>Gaz kokusu, duman, yanık ya da kıvılcım fark edersen elektrik düğmelerine dokunma, ateş yakma. Dışarı çık ve güvenli bir yerden 112’yi, gaz için 187’yi ya da bulunduğun ülkenin acil numarasını ara.</li>
 </ul>
 <p>Uygulamadaki sınavlar ve rozetler mesleki yeterlilik belgesi değildir.</p>
 <h2>Fixcraft Pro</h2>
