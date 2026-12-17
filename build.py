@@ -146,7 +146,7 @@ TEXT = {
 <p>Bu metin değişirse yeni hâli ve tarihi bu sayfada yer alır.</p>'''),
     },
     'terms': {
-        'en': ('Terms of use', 'The terms for using Fixcraft, buying Pro and doing repairs safely.', 'Last updated: 16 December 2026', f'''
+        'en': ('Terms of use', 'The terms for using Fixcraft, buying Pro and doing repairs safely.', 'Last updated: 17 December 2026', f'''
 <p class="summary">Pro is a single payment. Fixcraft teaches common repairs, but you decide whether a job is safe for you to do.</p>
 <h2>The licence</h2>
 <p>Your use of the app is covered by <a href="{EULA}">Apple’s standard licence agreement</a>. The points below add to it.</p>
@@ -160,13 +160,13 @@ TEXT = {
 </ul>
 <p>An exam or badge in the app is not a professional qualification.</p>
 <h2>Fixcraft Pro</h2>
-<p>Pro is a one-time purchase through the App Store, not a subscription. The price is shown before you buy. It opens all current lessons and exams, the full emergency library and packs added later. Upcoming packs and their order may change.</p>
+<p>Pro is a one-time purchase through the App Store, not a subscription. The price is shown before you buy. It opens all current lessons and exams, the full emergency library and future updates.</p>
 <p>You can restore your purchase with the same Apple Account, from Settings inside the app.</p>
 <h2>Refunds</h2>
 <p>Apple handles payments and decides on refunds. You can ask for one at <a href="{REFUND}">reportaproblem.apple.com</a>. Your legal rights as a consumer are not affected.</p>
 <h2>Contact</h2>
 <p>Fixcraft is made by Emre Baştaş. Write to {MAIL}.</p>'''),
-        'tr': ('Kullanım koşulları', 'Fixcraft’ı kullanma, Pro satın alma ve güvenli tamir koşulları.', 'Son güncelleme: 16 Aralık 2026', f'''
+        'tr': ('Kullanım koşulları', 'Fixcraft’ı kullanma, Pro satın alma ve güvenli tamir koşulları.', 'Son güncelleme: 17 Aralık 2026', f'''
 <p class="summary">Pro için bir kez ödersin. Fixcraft sık görülen tamirleri öğretir, bir işin senin için güvenli olup olmadığına sen karar verirsin.</p>
 <h2>Lisans</h2>
 <p>Uygulamayı kullanımın <a href="{EULA}">Apple’ın standart lisans sözleşmesine</a> (İngilizce) bağlıdır. Aşağıdakiler ona ektir.</p>
@@ -180,7 +180,7 @@ TEXT = {
 </ul>
 <p>Uygulamadaki sınavlar ve rozetler mesleki yeterlilik belgesi değildir.</p>
 <h2>Fixcraft Pro</h2>
-<p>Pro, App Store’dan tek seferlik satın almadır, abonelik değildir. Fiyatı almadan önce görürsün. Şu anki bütün dersleri ve sınavları, bütün acil durum rehberlerini ve sonradan eklenen paketleri açar. Gelecek paketler ve sıraları değişebilir.</p>
+<p>Pro, App Store’dan tek seferlik satın almadır, abonelik değildir. Fiyatı almadan önce görürsün. Şu anki bütün dersleri ve sınavları, bütün acil durum rehberlerini ve gelecek güncellemeleri açar.</p>
 <p>Satın almanı aynı Apple hesabıyla, uygulamadaki Ayarlar bölümünden geri yükleyebilirsin.</p>
 <h2>İade</h2>
 <p>Ödemeyi Apple alır, iadeye de Apple karar verir. İade isteğini <a href="{REFUND}">reportaproblem.apple.com</a> adresinden yapabilirsin. Tüketici olarak yasal hakların saklıdır.</p>
